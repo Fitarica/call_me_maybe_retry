@@ -1,0 +1,40 @@
+[project]
+name = "function-calling"
+version = "0.1.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "llm-sdk",
+    "numpy>=2.2.6",
+    "pydantic>=2.14.1",
+    "transformers==5.0.0",
+    "typing-extensions>=4.16.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "llm_sdk",
+]
+
+[tool.uv.sources]
+llm-sdk = { workspace = true }
+
+[tool.mypy]
+python_version = "3.10"
+exclude = ['(^|/)llm_sdk/', '(^|/)\.venv/']
+
+[tool.black]
+line-length = 88
+extend-exclude = '''
+/(
+    \.venv
+  | llm_sdk
+)/
+'''
+
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+    "flake8>=7.4.1",
+    "mypy>=2.4.0",
+    "pytest>=9.2.0",
+]
